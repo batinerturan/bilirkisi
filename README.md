@@ -2,7 +2,7 @@
 
 Trafik kazası dosyası, kroki ve bilirkişi raporu taslağı hazırlama uygulaması.
 
-**Aç:** https://batinerturan.github.io/adli-dosya-masasi/
+**Aç:** https://batinerturan.github.io/bilirkisi/
 
 Kurulum ve hesap gerekmez. Dosyalar yalnızca kullananın kendi tarayıcısında durur, sunucuya gönderilmez. Düzenli yedek alın.
 
