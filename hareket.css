@@ -1,0 +1,45 @@
+/* Hareketler ve yeni tasarım parçaları. Hareket yalnızca ekran değişince oynar, kayıt yenilenince tekrarlamaz */
+@keyframes cik{from{opacity:0;transform:translateY(14px)}}@keyframes sol{from{opacity:0;transform:translateX(-12px)}}@keyframes doy{from{opacity:0}}@keyframes dol{from{transform:scaleX(0)}}@keyframes pat{0%{opacity:0;transform:scale(.2)}65%{opacity:1;transform:scale(1.18)}}@keyframes ciz{from{stroke-dashoffset:1}}@keyframes don{to{transform:rotate(1turn)}}@keyframes isil{to{background-position:-200% 0}}@keyframes dalga{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}@keyframes nabiz{0%{opacity:.75;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}@keyframes yuksel{from{opacity:0;transform:translateY(18px)}}
+#main{animation:none}
+.gir .pnl>*,.gir .vgrid>*,.gir>.col>*,.gir>*{animation:cik .42s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:calc(var(--g,0ms))}
+.gir>.pnl,.gir>.col{animation:none}
+.gir :is(.pnl,.col,.vgrid)>:nth-child(2){animation-delay:calc(60ms + var(--g,0ms))}.gir :is(.pnl,.col,.vgrid)>:nth-child(3){animation-delay:calc(120ms + var(--g,0ms))}.gir :is(.pnl,.col,.vgrid)>:nth-child(n+4){animation-delay:calc(180ms + var(--g,0ms))}
+.gir :is(.kisa,.cases,.photos,.ofo)>*{animation:cik .4s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:calc(140ms + var(--g,0ms))}.gir :is(.kisa,.cases,.photos,.ofo)>:nth-child(2){animation-delay:calc(200ms + var(--g,0ms))}.gir :is(.kisa,.cases,.photos,.ofo)>:nth-child(3){animation-delay:calc(260ms + var(--g,0ms))}.gir :is(.kisa,.cases,.photos,.ofo)>:nth-child(n+4){animation-delay:calc(320ms + var(--g,0ms))}
+/* Dosyanın üst bilgisi ve sekmeler sekme değişince yerinde kalır */
+.gir.sek>:is(.dbas,.tabs),.gir.sek>:is(.dbas,.tabs) *{animation:none}
+.gir .radim{animation:sol .32s ease-out backwards;animation-delay:calc(var(--i,0)*45ms + 160ms + var(--g,0ms))}
+.gir .rbar i.ok{animation:dol .5s cubic-bezier(.2,.75,.25,1) backwards;transform-origin:left;animation-delay:calc(220ms + var(--g,0ms))}
+.gir .hal circle+circle{animation:halka .9s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:calc(200ms + var(--g,0ms))}@keyframes halka{from{stroke-dasharray:0 1}}
+.gir .hero-y>*{animation:cik .5s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:calc(var(--g,0ms) + 80ms)}.gir .hero-y>:nth-child(2){animation-delay:calc(var(--g,0ms) + 150ms)}.gir .hero-y>:nth-child(3){animation-delay:calc(var(--g,0ms) + 220ms)}.gir .hero-y>:nth-child(4){animation-delay:calc(var(--g,0ms) + 290ms)}
+/* Karşılama çizimi: iz ve ölçüler çizilir, işaretler yerine oturur, çarpma noktası atar */
+.m-iz{stroke-dasharray:1;animation:ciz .9s calc(.5s + var(--g,0ms)) ease-out backwards}.m-olc{animation:doy .6s calc(1.2s + var(--g,0ms)) backwards}.m-isr{transform-box:fill-box;transform-origin:50% 60%;animation:pat .45s backwards;animation-delay:calc(.9s + var(--i)*.18s + var(--g,0ms))}.m-crp{transform-box:fill-box;transform-origin:center;animation:pat .4s calc(.75s + var(--g,0ms)) backwards}.m-nbz{transform-box:fill-box;transform-origin:center;animation:nabiz 2.4s 1.3s ease-out infinite backwards}
+.duran :is(.m-iz,.m-olc,.m-isr,.m-crp){animation:none}
+
+/* Dosya başlığı */
+.dbas{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 24px;border-radius:14px;color:#fff;background:linear-gradient(100deg,var(--mk),var(--m))}
+.dbas::after{content:'';position:absolute;right:-30px;bottom:-34px;width:min(46%,520px);height:74px;transform:rotate(-7deg);background:linear-gradient(#fff,#fff) 0 4px/100% 1.5px no-repeat,linear-gradient(#fff,#fff) 0 68px/100% 1.5px no-repeat,repeating-linear-gradient(90deg,#fff 0 26px,#0000 26px 48px) 0 35px/100% 3px no-repeat,#0b0f1c;opacity:.2;pointer-events:none}
+.dbas>*{position:relative;z-index:1}.dbas h1{font-size:clamp(23px,2.7vw,32px)}.dbas p{margin-top:5px;font-size:15px;opacity:.9}.dbas .tag{background:#ffffff26;color:#fff}.dbas .tag.t{background:#fff;color:var(--m)}.dbas .row{justify-content:flex-end}
+.hal{position:relative;width:66px;height:66px;display:grid;place-items:center;font:600 17px/1 var(--disp)}.hal svg{position:absolute;inset:0;transform:rotate(-90deg)}.hal circle{fill:none;stroke:#ffffff38;stroke-width:3.4}.hal circle+circle{stroke:#ffd84d;stroke-linecap:round}
+@media(max-width:700px){.dbas{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px}.dbas .row{grid-column:1/-1;justify-content:flex-start}.hal{width:54px;height:54px;font-size:15px}}
+
+/* Düğme, kart, pencere */
+.b{transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}.b.p:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 16px color-mix(in srgb,var(--cob) 38%,#0000)}.b:active:not(:disabled){transform:scale(.97)}
+.b[data-busy]{position:relative}.b[data-busy]::before{content:'';width:15px;height:15px;flex:none;border:2px solid currentColor;border-right-color:#0000;border-radius:50%;animation:don .7s linear infinite,doy .2s .35s backwards}
+.kisa button svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.kisa button:hover svg{transform:scale(1.09) rotate(-4deg)}.kisa button:hover{box-shadow:0 10px 26px color-mix(in srgb,var(--mk) 14%,#0000)}
+.cases>button{transition:background .15s,padding .18s}.cases>button:hover{padding-left:24px}
+#side button{transition:background .16s,color .16s}#side button>svg{transition:transform .2s}#side button:hover>svg{transform:translateX(2px)}#side button.on>svg{opacity:1}
+.tabs button{transition:background .16s,color .16s}.ilr>.ok::before{box-shadow:0 0 0 3px color-mix(in srgb,var(--cob) 18%,#0000)}
+dialog[open]{animation:yuksel .24s cubic-bezier(.2,.8,.3,1)}dialog[open]::backdrop{animation:doy .2s}
+#toast{animation:yuksel .26s cubic-bezier(.2,.8,.3,1)}
+details[open]>summary~*{animation:doy .25s}
+summary{transition:color .15s}summary:hover{color:var(--link)}
+.iskelet{display:grid;gap:10px;padding:18px}.iskelet i{height:46px;border-radius:8px;background:linear-gradient(90deg,var(--zone) 25%,var(--cer) 50%,var(--zone) 75%) 0/200% 100%;animation:isil 1.3s linear infinite}.iskelet i:nth-child(2){opacity:.7}.iskelet i:nth-child(3){opacity:.4}
+.bosk{display:grid;justify-items:center;gap:10px;padding:38px 18px;text-align:center;color:var(--soft)}.bosk svg{width:54px;height:54px;padding:14px;border-radius:50%;background:var(--zone);fill:none;stroke:var(--link);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Video seslendir */
+.vses{gap:10px!important}.vses label{border:1px solid var(--cer);border-radius:10px;padding:12px 14px!important;transition:border-color .16s,background .16s}.vses label:hover{border-color:var(--link)}.vses label:has(:checked){border-color:var(--cob);background:var(--zone);box-shadow:inset 0 0 0 1px var(--cob)}
+.vcub{height:10px;border-radius:99px}.vcub i{border-radius:99px;transition:width .35s ease;background:linear-gradient(90deg,var(--cob),color-mix(in srgb,var(--cob),#fff 34%),var(--cob)) 0/200% 100%;animation:isil 1.6s linear infinite}.vfit .vcub i{animation:none;background:var(--cob)}
+.dalga{display:none;align-items:center;gap:3px;height:30px}.dalga i{width:4px;height:100%;border-radius:9px;background:var(--cob);animation:dalga 1s ease-in-out infinite;animation-delay:calc(var(--i)*-.13s)}.vyap.is .dalga{display:flex}
+.vadm{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft)}.vadm span{display:flex;align-items:center;gap:8px}.vadm span::before{content:'';width:12px;height:12px;border-radius:50%;border:2px solid var(--alan);transition:background .2s,border-color .2s}.vadm .su{color:var(--ink);font-weight:600}.vadm .su::before{border-color:var(--cob);border-right-color:#0000;animation:don .8s linear infinite}.vadm .ok{color:var(--ink)}.vadm .ok::before{background:var(--cob);border-color:var(--cob)}
+.vson{animation:cik .5s cubic-bezier(.2,.75,.25,1)}
+[hidden]{display:none!important}

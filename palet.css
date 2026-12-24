@@ -1,0 +1,6 @@
+/* Renk paletleri. --m görselin zemini, --mk onun koyusu, --side menü */
+:root{--cob:light-dark(#1240e0,#2450f0);--link:light-dark(#1240e0,#8fa9ff);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#cfd8f5,#2a3356);--bg:light-dark(#fff,#0a0d18);--m:#0c2fa8;--mk:#081f78;--side:light-dark(#1240e0,#0f2ca0)}
+:root[data-palet=cam]{--cob:light-dark(#0b6b4c,#0f7d59);--link:light-dark(#0b6b4c,#74d3ae);--zone:light-dark(#eaf5f0,#10231c);--line:light-dark(#c5e0d5,#214236);--bg:light-dark(#fff,#08120e);--m:#0f5a43;--mk:#083a2b;--side:light-dark(#0f5a43,#0b3f30)}
+:root[data-palet=petrol]{--cob:light-dark(#0a6a80,#0d7890);--link:light-dark(#0a6a80,#7dd0e2);--zone:light-dark(#e9f5f8,#0e222a);--line:light-dark(#c2e0e7,#1f3f4a);--bg:light-dark(#fff,#071216);--m:#0b5566;--mk:#063743;--side:light-dark(#0b5566,#083f4c)}
+:root[data-palet=bordo]{--cob:light-dark(#9c173c,#c22a55);--link:light-dark(#9c173c,#ff9db4);--zone:light-dark(#fcf0f3,#2a1119);--line:light-dark(#f0cdd6,#4a1f2c);--bg:light-dark(#fff,#14080c);--m:#7d1230;--mk:#4f0a1d;--side:light-dark(#8a1435,#5c0f25)}
+:root[data-palet=grafit]{--cob:light-dark(#2f3a4f,#56678a);--link:light-dark(#2f3a4f,#b4c3e0);--zone:light-dark(#f0f2f5,#181c25);--line:light-dark(#d3d8e0,#303745);--bg:light-dark(#fff,#0c0e13);--m:#2a303c;--mk:#161a22;--side:light-dark(#242a36,#171b24)}
