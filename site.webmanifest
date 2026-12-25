@@ -1,0 +1,1 @@
+{"name": "Adli Dosya Masası", "short_name": "Adli Dosya", "lang": "tr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#081546", "theme_color": "#0a1a5c", "icons": [{"src": "simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}

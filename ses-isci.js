@@ -1,7 +1,7 @@
 // Türkçe hazır ses: metni tarayıcıda seslendirir, metin hiçbir yere gönderilmez.
 // Ses: Piper tr_TR-fahrettin-medium ve tr_TR-fettah-medium (github.com/rhasspy/piper, veri lisansı CC0), ağırlıklar 16 bite indirildi. ort: onnxruntime-web 1.23.2 (MIT)
-import * as ort from './ort.js';
-import okunusYap from './okunus.js';
+import * as ort from './ses-ort.js';
+import okunusYap from './ses-okunus.js';
 let hazir = null; const parca = {}, oturum = {}; // dosyaları sayfa indirip verir
 async function kur(ad) {
   if (!oturum[ad]) { const m = parca[ad]; delete parca[ad]; const model = new Uint8Array(m.reduce((a, x) => a + x.length, 0)); let i = 0; for (const x of m) { model.set(x, i); i += x.length; } postMessage({ kuruluyor: 1 }); oturum[ad] = await ort.InferenceSession.create(model, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); }

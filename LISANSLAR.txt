@@ -1,0 +1,9 @@
+Bu sitede kullanılan açık kaynak bileşenler
+
+- Piper tr_TR-fahrettin-medium ve tr_TR-fettah-medium sesleri: github.com/rhasspy/piper (ses verisi CC0). Ağırlıklar 16 bite indirildi, ikiye bölündü.
+- espeak-ng: GPL-3.0-or-later, kaynak kodu github.com/rhasspy/espeak-ng. Yalnızca Türkçe veri bırakıldı.
+- piper-phonemize: MIT, github.com/rhasspy/piper-phonemize
+- onnxruntime-web 1.23.2: MIT, github.com/microsoft/onnxruntime
+- mediabunny ve @mediabunny/aac-encoder 1.66.8: MPL-2.0, github.com/Vanilagy/mediabunny. İçindeki FFmpeg AAC kodlayıcısı: LGPL-2.1-or-later, ffmpeg.org
+- jszip 3.10.1 (MIT), jspdf 2.5.1 (MIT), pdf.js 3.11.174 (Apache-2.0), docx 8.5.0 (MIT)
+- Inter ve Space Grotesk yazı tipleri: SIL Open Font License 1.1
